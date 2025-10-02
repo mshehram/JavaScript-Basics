@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript Fundamentals</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            background: linear-gradient(135deg, #f8f9fd, #e6ecf5);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: #333;
+        }
+
+        header {
+            width: 100%;
+            background: linear-gradient(135deg, #4CAF50, #2f7a32);
+            color: white;
+            padding: 15px 20px;
+            text-align: center;
+            font-size: 22px;
+            font-weight: bold;
+            box-shadow: 0px 3px 8px rgba(0, 0, 0, 0.15);
+        }
+
+        main {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            width: 90%;
+            max-width: 1200px;
+            margin: 30px auto;
+        }
+
+        .card {
+            background: #fff;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+            transition: transform 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        h3 {
+            margin: 0;
+            font-size: 18px;
+            font-weight: 600;
+            color: #444;
+        }
+
+        button {
+            padding: 10px 18px;
+            font-size: 14px;
+            font-weight: 600;
+            background: linear-gradient(135deg, #4CAF50, #3d9142);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        button:hover {
+            background: linear-gradient(135deg, #3d9142, #2f6e31);
+            transform: translateY(-2px);
+        }
+
+        img {
+            width: 200px;
+            border-radius: 12px;
+            box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.2);
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        img:hover {
+            transform: scale(1.05);
+        }
+
+        #colorBox {
+            width: 180px;
+            height: 180px;
+            border-radius: 12px;
+            background: lightblue;
+            cursor: pointer;
+            transition: background 0.3s ease, transform 0.3s ease;
+        }
+
+        #colorBox:hover {
+            transform: scale(1.05);
+        }
+
+        input,
+        select {
+            padding: 10px;
+            border-radius: 8px;
+            border: 2px solid #ccc;
+            width: 100%;
+            transition: border 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        input:focus,
+        select:focus {
+            border-color: #4CAF50;
+            box-shadow: 0px 0px 8px rgba(76, 175, 80, 0.4);
+            outline: none;
+        }
+
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            width: 100%;
+        }
+
+        #todoList {
+            list-style: none;
+            padding: 0;
+            width: 100%;
+        }
+
+        #todoList li {
+            background: #fdfdfd;
+            border-radius: 8px;
+            padding: 10px;
+            margin-bottom: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0px 2px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        #todoList button {
+            font-size: 12px;
+            padding: 5px 10px;
+        }
+
+        .dark-mode {
+            background: linear-gradient(135deg, #1a1a1a, #2c2c2c);
+            color: white;
+        }
+
+        .dark-mode .card {
+            background: #333;
+            color: white;
+        }
+    </style>
+</head>
+
+<body>
+    <header>My Interactive Web Page</header>
+
+    <main>
+        <div class="card">
+            <h3>Alert Button</h3>
+            <button onclick="showAlert()">Click Me!</button>
+        </div>
+
+        <div class="card">
+            <h3>Image Zoom</h3>
+            <img id="myImage" src="IMG-20250519-WA0021.jpg" alt="Sample Image">
+        </div>
+
+        <div class="card">
+            <h3>Hover Color Box</h3>
+            <div id="colorBox"></div>
+        </div>
+
+        <div class="card">
+            <h3>Input & Output</h3>
+            <input id="myInput" type="text" placeholder="Type something and press Enter">
+            <p id="outputText"></p>
+        </div>
+
+        <div class="card">
+            <h3>Change Background</h3>
+            <select id="colorSelect">
+                <option value="" selected>Select a color</option>
+                <option value="black">Black</option>
+                <option value="pink">Pink</option>
+                <option value="yellow">Yellow</option>
+                <option value="red">Red</option>
+            </select>
+        </div>
+
+        <div class="card">
+            <h3>Toggle Button</h3>
+            <button id="toggleBtn"></button>
+        </div>
+
+        <div class="card">
+            <h3>Form</h3>
+            <form id="myForm">
+                <input type="text" id="name" placeholder="Enter your Name" required>
+                <input type="email" id="email" placeholder="Enter your Email" required>
+                <button type="submit">Submit</button>
+            </form>
+            <div id="formOutput"></div>
+        </div>
+
+        <div class="card">
+            <h3>Focus Input</h3>
+            <input id="focusInput" type="text" placeholder="Focus to see border change">
+        </div>
+
+        <div class="card">
+            <h3>To-Do List</h3>
+            <input type="text" id="todoInput" placeholder="Enter a task">
+            <button id="addTodo">Add Task</button>
+            <ul id="todoList"></ul>
+        </div>
+
+
+        <div class="card">
+            <h3>Change Text Style</h3>
+            <p id="myText">Hello, My name is Muhammada Shehram.</p>
+            <button onclick="changeTextStyle()">Change Style</button>
+        </div>
+
+        <div class="card">
+            <h3>innerHTML / innerText / textContent</h3>
+            <div id="changetext"><b>Hello</b> World</div>
+            <button onclick="changeWithInnerHTML()">innerHTML</button>
+            <button onclick="changeWithInnerText()">innerText</button>
+            <button onclick="changeWithTextContent()">textContent</button>
+        </div>
+
+        <div class="card">
+            <h3>Dark / Light Mode</h3>
+            <button id="btn" onclick="modechange()">Dark</button>
+        </div>
+    </main>
+
+    <script>
+        function showAlert() {
+            alert("Hello! You clicked the button.");
+        }
+
+        const image = document.getElementById("myImage");
+        let isLarge = false;
+        image.addEventListener("dblclick", function () {
+            image.style.transform = isLarge ? "scale(1)" : "scale(1.5)";
+            isLarge = !isLarge;
+        });
+
+        const box = document.getElementById("colorBox");
+        box.addEventListener("mouseover", () => box.style.backgroundColor = "red");
+        box.addEventListener("mouseout", () => box.style.backgroundColor = "yellow");
+
+        const inputBox = document.getElementById("myInput");
+        const output = document.getElementById("outputText");
+        inputBox.addEventListener("keydown", function (event) {
+            if (event.key === "Enter") {
+                output.textContent = inputBox.value;
+                inputBox.value = "";
+            }
+        });
+
+        const colorSelect = document.getElementById("colorSelect");
+        colorSelect.addEventListener("change", () => {
+            if (colorSelect.value) {
+                document.body.style.background = colorSelect.value;
+            }
+        });
+
+        const toggleBtn = document.getElementById("toggleBtn");
+        let isOn = true;
+
+        toggleBtn.addEventListener("click", () => {
+            if (isOn) {
+                toggleBtn.textContent = "OFF";
+            } else {
+                toggleBtn.textContent = "ON";
+            }
+            isOn = !isOn;
+        });
+
+        const form = document.getElementById("myForm");
+        const formOutput = document.getElementById("formOutput");
+        form.addEventListener("submit", function (event) {
+            event.preventDefault();
+            const name = document.getElementById("name").value;
+            const email = document.getElementById("email").value;
+            formOutput.innerHTML = `<strong>Name:</strong> ${name} <br> <strong>Email:</strong> ${email}`;
+            form.reset();
+        });
+
+        const focusInput = document.getElementById("focusInput");
+        focusInput.addEventListener("focus", () => focusInput.style.borderColor = "blue");
+        focusInput.addEventListener("blur", () => focusInput.style.borderColor = "black");
+
+        const input = document.getElementById("todoInput");
+        const list = document.getElementById("todoList");
+
+
+        addTodo.onclick = () => {
+            if (!input.value.trim()) return;
+            list.innerHTML += `
+    <li>
+      <span>${input.value}</span>
+      <button onclick="updateTask(this)">Update</button>
+      <button onclick="this.parentElement.remove()">Delete</button>
+    </li>`;
+
+            input.value = "";
+        };
+
+        function updateTask(btn) {
+            let span = btn.parentElement.querySelector("span");
+            let text = span.textContent;
+            span.outerHTML = `<input value="${text}">`;
+            btn.outerHTML = `<button onclick="saveTask(this)">Save</button>`;
+        }
+
+        function saveTask(btn) {
+            let input = btn.parentElement.querySelector("input");
+            let text = input.value.trim() || "Untitled";
+            input.outerHTML = `<span>${text}</span>`;
+            btn.outerHTML = `<button onclick="updateTask(this)">Update</button>`;
+        }
+
+        function changeTextStyle() {
+            let p = document.getElementById("myText");
+            if (p.style.color === "blue") {
+                p.style.color = "black";
+                p.style.fontSize = "16px";
+            } else {
+                p.style.color = "blue";
+                p.style.fontSize = "22px";
+            }
+        }
+
+        function changeWithInnerHTML() {
+            document.getElementById("changetext").innerHTML = "<p>Changed with innerHTML</p>";
+        }
+
+        function changeWithInnerText() {
+            document.getElementById("changetext").innerText = "<p>Changed with innerText</p>";
+        }
+
+        function changeWithTextContent() {
+            document.getElementById("changetext").textContent = "<p>Changed with textContent</p>";
+        }
+
+        let isDark = false;
+        function modechange() {
+            if (isDark) {
+                document.body.classList.remove("dark-mode");
+                document.getElementById("btn").innerText = "Dark";
+                isDark = false;
+            } else {
+                document.body.classList.add("dark-mode");
+                document.getElementById("btn").innerText = "Light";
+                isDark = true;
+            }
+        }
+    </script>
+</body>
+
+</html>
